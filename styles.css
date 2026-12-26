@@ -1,217 +1,127 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
-    height: 100vh;
-    width: 100vw;
     margin: 0;
-    background-color: #08090A;
-    color: white;
-
-    font-size: 24px;
-    font-family: "Cormorant Garamond", serif;
-    font-weight: 300;
-    font-style: normal;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    background: #08090a;
+    color: #f7f4ed;
+    font: 400 1.25rem/1.4 "Cormorant Garamond", Georgia, serif;
 }
 
 main {
-    text-align: center;
+    width: min(100%, 39rem);
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: clamp(1rem, 6svh, 5rem) clamp(1rem, 5vw, 1.5rem);
     display: flex;
     flex-direction: column;
-    align-items: center;
+    justify-content: center;
+    gap: clamp(1.25rem, 6svh, 3.5rem);
 }
 
-h1, h2, h3, h4, h5, p {
+h1, h2, p {
     margin: 0;
 }
 
-.main-text {
-    margin-bottom: 12px;
-}
- 
-.center-logo {
-    width: 139px;
-    height: 45px;
-    background-position: center; /* Center the image */
-    background-repeat: no-repeat; /* Do not repeat the image */
-    background-size: cover; /* Resize the background image to cover the entire container */
-
-    margin-bottom: 35px;
+header, footer {
+    text-align: center;
+    text-wrap: balance;
 }
 
-.project-list {
-    margin-top: 48px;
-    max-width: 450px;
+.wordmark {
+    display: block;
+    width: clamp(9.5rem, 28vw, 12rem);
+    height: auto;
+    margin: 0 auto clamp(1rem, 3svh, 1.5rem);
 }
 
-.project-list > * + * {
-    margin-top: 32px;
+header p {
+    font-size: clamp(1.4rem, 3.6vw, 1.85rem);
+    line-height: 1.25;
 }
 
-.project-list-item {
+article {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    gap: 1.125rem;
+    width: min(100%, 30rem);
+    margin: 0 auto;
+    padding-block: 2rem;
+    border-block: 1px solid #343333;
 }
 
-.cube-container {
-    width: 50px;
-    height: 50px;
-    background-position: center; /* Center the image */
-    background-repeat: no-repeat; /* Do not repeat the image */
-    background-size: cover; /* Resize the background image to cover the entire container */
-} 
-
-.project-details {
-    display: flex;
-    flex-direction: column;
-    margin-left: 24px;
-    text-align: left;
-    max-width: 380px;
+.cube {
+    flex: none;
+    width: 3.75rem;
+    height: auto;
+    margin-top: -0.5rem;
 }
 
-.project-link-target {
-    text-decoration: none;
+h2 {
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+article p {
+    margin: 0.35rem 0 0.8rem;
+    color: #d2cfc9;
+    text-wrap: pretty;
+}
+
+a {
+    display: inline-block;
+    color: #ead6a7;
+    font-weight: 500;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #8e805e;
+    overflow-wrap: anywhere;
+}
+
+a:hover, a:focus-visible {
     color: white;
+    text-decoration-color: currentColor;
 }
 
-.project-details-header {
-    display: flex;
-    align-items: center;
-    font-size: 24px;
-    margin-bottom: 8px;
+a:focus-visible {
+    outline: 2px solid #ead6a7;
+    outline-offset: 5px;
 }
 
-.project-subtitle {
-    font-size: 20px;
-    margin-left: 8px;
-    padding-left: 8px;
-    border-left: 1px solid white;
-    margin-top: 3px;
+a span {
+    font: 0.8em system-ui, sans-serif;
 }
 
-.project-description > p {
-    font-size: 16px;
-    color: #DECFAC;
+footer p {
+    margin-bottom: 0.25rem;
 }
 
-.project-links {
-    margin-top: 8px;
-    font-size: 12px;
-    width: fit-content;
-    color: #8B8F97;
-    display: flex;
-    align-items: center;
-}
-
-.project-links > * + * {
-    margin-left: 8px;
-    padding-left: 8px;
-    border-left: 1px solid #8B8F97;
-}
-
-.project-link {
-    display: flex;
-    align-items: center;
-}
-
-.project-link > a {
-    margin-left: 4px;
-    color: #8B8F97;
-    text-decoration: none;
-}
-.project-link > a:hover {
-    text-decoration: underline;
-}
-
-.project-link-icon {
-    height: 12px;
-    width: 12px;
-    background-position: center; /* Center the image */
-    background-repeat: no-repeat; /* Do not repeat the image */
-    background-size: cover; /* Resize the background image to cover the entire container */
-}
-
-/* Media Queries for Mobile Devices */
-@media screen and (max-width: 768px) {
+@media (max-width: 32rem) {
     body {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
+    article {
+        gap: 0.75rem;
+        padding-block: clamp(1rem, 3svh, 1.5rem);
+    }
+
+    .cube {
+        width: clamp(2rem, 11vw, 2.75rem);
+        margin-top: -0.125rem;
+    }
+
+    h2 {
+        font-size: 1.625rem;
+    }
+}
+
+@media (max-height: 40rem) {
     main {
-        padding: 20px;
-    }
-
-    .center-logo {
-        width: 150px;
-        height: 48px;
-        margin-bottom: 25px;
-    }
-
-    .project-list {
-        margin-top: 32px;
-        max-width: 100%;
-    }
-
-    .project-list > * + * {
-        margin-top: 24px;
-    }
-
-    .cube-container {
-        width: 40px;
-        height: 40px;
-    }
-
-    .project-details {
-        margin-left: 16px;
-    }
-
-    .project-details-header {
-        font-size: 20px;
-        margin-bottom: 6px;
-    }
-
-    .project-subtitle {
-        font-size: 16px;
-        margin-left: 6px;
-        padding-left: 6px;
-    }
-
-    .project-description > p {
-        font-size: 14px;
-    }
-
-    .project-links {
-        font-size: 10px;
-    }
-
-    .project-link-icon {
-        height: 10px;
-        width: 10px;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    body {
-        font-size: 16px;
-    }
-
-    .main-text {
-        max-width: 300px;
-    }
-
-    .center-logo {
-        width: 120px;
-        height: 40px;
-        margin-bottom: 20px;
-    }
-
-    .project-details {
-        margin-top: 12px;
-    }
-
-    .cube-container {
-        width: 30px;
-        height: 30px;
+        padding-block: 1rem;
+        gap: 1.25rem;
     }
 }
